@@ -1,0 +1,26 @@
+{
+  "name": "mahio-browser",
+  "version": "1.0.0",
+  "description": "MAHIO Glass Browser für Windows 11",
+  "author": "MAHIO",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "de.mahio.browser",
+    "productName": "MAHIO",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
