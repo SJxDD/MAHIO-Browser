@@ -1,3 +1,4 @@
+
 const { app, BrowserWindow, WebContentsView, ipcMain } = require('electron');
 const path = require('path');
 
@@ -24,9 +25,8 @@ function createWindow() {
   win.loadFile(path.join(__dirname, 'index.html'));
   win.on('resize', updateLayout);
 
-  win.webContents.once('did-finish-load', () => {
-    createTab('https://duckduckgo.com/');
-  });
+  // MAHIO zeigt zuerst das eigene Startmenü.
+  // Eine Browserseite wird erst bei einer Suche geöffnet.
 }
 
 function updateLayout() {
@@ -38,7 +38,7 @@ function updateLayout() {
     x: 0,
     y: 88,
     width,
-    height: height - 88
+    height: Math.max(100, height - 88)
   });
 }
 
@@ -53,6 +53,7 @@ function createTab(url) {
 
   tabs.push(view);
   activeTab = view;
+
   win.contentView.addChildView(view);
   updateLayout();
 
@@ -66,22 +67,31 @@ function createTab(url) {
   return tabs.length;
 }
 
+function getDestination(value) {
+  const address = String(value || '').trim();
+
+  if (/^https?:\/\//i.test(address)) return address;
+
+  if (/^[\w-]+(\.[\w-]+)+(:\d+)?(\/.*)?$/.test(address)) {
+    return 'https://' + address;
+  }
+
+  return 'https://duckduckgo.com/?q=' + encodeURIComponent(address);
+}
+
 ipcMain.handle('new-tab', (_event, url) => {
-  return createTab(url || 'https://duckduckgo.com/');
+  return createTab(getDestination(url || 'https://duckduckgo.com/'));
 });
 
 ipcMain.handle('navigate', (_event, url) => {
-  if (!activeTab) return;
+  const destination = getDestination(url);
 
-  const address = String(url || '').trim();
-
-  if (/^https?:\/\//i.test(address)) {
-    activeTab.webContents.loadURL(address);
-  } else {
-    activeTab.webContents.loadURL(
-      'https://duckduckgo.com/?q=' + encodeURIComponent(address)
-    );
+  if (!activeTab) {
+    createTab(destination);
+    return;
   }
+
+  activeTab.webContents.loadURL(destination);
 });
 
 app.whenReady().then(createWindow);
