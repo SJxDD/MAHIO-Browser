@@ -1,203 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MAHIO</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   height: 100vh;
   overflow: hidden;
-  font-family: "Segoe UI", sans-serif;
   color: white;
-  background:
-    linear-gradient(#0005, #0005),
-    url("https://img.haowallpaper.com/pre_cache_file/2026_01_23_file/18352890163088768.png")
-    center / cover no-repeat fixed;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #080808;
 }
 
-header {
-  height: 88px;
-  padding: 14px 20px;
-  background: #1119;
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid #ffffff30;
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("https://img.haowallpaper.com/pre_cache_file/2026_12_02_file/20126156021322816.png");
+  background-size: cover;
+  background-position: center;
+  transform: scaleX(-1) scale(1.02);
 }
 
-.top {
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    rgba(0,0,0,.05) 0%,
+    rgba(0,0,0,.15) 40%,
+    rgba(0,0,0,.75) 65%,
+    rgba(0,0,0,.88) 100%);
+}
+
+.topbar {
+  height: 70px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  padding: 0 35px;
+  background: rgba(15,15,15,.48);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(18px);
 }
 
-button, input {
-  color: white;
-  background: #ffffff20;
-  border: 1px solid #ffffff35;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 14px;
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 5px;
 }
 
-button {
-  cursor: pointer;
+.clock {
+  font-size: 17px;
+  color: rgba(255,255,255,.85);
+  letter-spacing: 2px;
 }
 
-button:hover {
-  background: #ffffff35;
+.main {
+  height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 50px 9%;
 }
 
-#address {
-  flex: 1;
-}
-
-#clock {
-  min-width: 65px;
-  text-align: right;
-}
-
-main {
-  position: absolute;
-  left: 8%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(490px, 85%);
+.panel {
+  width: min(460px, 90%);
+  padding: 38px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px;
+  background: rgba(15,15,15,.42);
+  backdrop-filter: blur(17px);
+  box-shadow: 0 20px 70px rgba(0,0,0,.25);
 }
 
 h1 {
-  font-size: 64px;
-  letter-spacing: 13px;
-  font-weight: 500;
-  margin-bottom: 28px;
+  margin: 0 0 8px;
+  font-size: 42px;
+  letter-spacing: 8px;
+  font-weight: 700;
 }
 
-#search {
-  width: 82%;
-  padding: 17px;
-  backdrop-filter: blur(20px);
+.subtitle {
+  margin-bottom: 30px;
+  color: rgba(255,255,255,.65);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 5px 7px 5px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: white;
+  background: transparent;
+  font-size: 15px;
+}
+
+.search input::placeholder {
+  color: rgba(255,255,255,.6);
+}
+
+.search button {
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 11px;
+  color: #111;
+  background: white;
+  font-size: 20px;
+  cursor: pointer;
 }
 
 .links {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-top: 15px;
-  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.links a {
+  padding: 13px 5px;
+  text-align: center;
+  color: rgba(255,255,255,.88);
+  text-decoration: none;
+  font-size: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  transition: .2s;
+}
+
+.links a:hover {
+  background: rgba(255,255,255,.2);
+  transform: translateY(-2px);
+}
+
+.hint {
+  margin-top: 24px;
+  color: rgba(255,255,255,.45);
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 1px;
 }
 
 .snow {
   position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  overflow: hidden;
-}
-
-.flake {
-  position: absolute;
-  top: -20px;
+  top: -15px;
   color: white;
   opacity: .7;
+  pointer-events: none;
   animation: fall linear infinite;
+  z-index: 5;
 }
 
 @keyframes fall {
-  to {
-    transform: translateY(110vh);
-  }
+  to { transform: translateY(110vh) translateX(25px); }
+}
+
+@media(max-width: 700px) {
+  .main { justify-content: center; padding: 20px; }
+  .panel { padding: 25px; }
+  h1 { font-size: 34px; }
 }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="top">
-    <button onclick="history.back()">‹</button>
-    <button onclick="history.forward()">›</button>
-    <button onclick="location.reload()">↻</button>
-
-    <input id="address" placeholder="Adresse oder Suchbegriff">
-
-    <button onclick="go()">Los</button>
-    <span id="clock"></span>
-  </div>
+<header class="topbar">
+  <div class="logo">MAHIO</div>
+  <div class="clock" id="clock">00:00</div>
 </header>
 
-<main>
-  <h1>MAHIO</h1>
+<main class="main">
+  <section class="panel">
+    <h1>MAHIO</h1>
+    <div class="subtitle">YOUR WORLD. YOUR BROWSER.</div>
 
-  <form onsubmit="search(event)">
-    <input id="search" placeholder="Wonach suchst du?">
-    <button type="submit">⌕</button>
-  </form>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="text"
+        placeholder="Suchen oder Adresse eingeben..."
+        autocomplete="off">
+      <button type="submit">⌕</button>
+    </form>
 
-  <div class="links">
-    <button onclick="openSite('https://youtube.com')">YouTube</button>
-    <button onclick="openSite('https://github.com')">GitHub</button>
-    <button onclick="openSite('https://x.com')">X</button>
-    <button onclick="openSite('https://discord.com')">Discord</button>
-  </div>
+    <nav class="links">
+      <a href="#" data-url="https://youtube.com">YouTube</a>
+      <a href="#" data-url="https://github.com">GitHub</a>
+      <a href="#" data-url="https://x.com">X</a>
+      <a href="#" data-url="https://discord.com">Discord</a>
+    </nav>
+
+    <div class="hint">MAHIO GLASS · MADE FOR YOU</div>
+  </section>
 </main>
 
-<div class="snow" id="snow"></div>
-
 <script>
-function go() {
-  window.mahio.navigate(
-    document.getElementById('address').value
-  );
-}
-
-function search(event) {
-  event.preventDefault();
-
-  window.mahio.navigate(
-    'https://duckduckgo.com/?q=' +
-    encodeURIComponent(
-      document.getElementById('search').value
-    )
-  );
-}
-
-function openSite(url) {
-  window.mahio.navigate(url);
-}
-
-document.getElementById('address')
-.addEventListener('keydown', event => {
-  if (event.key === 'Enter') go();
-});
-
 function updateClock() {
-  document.getElementById('clock').textContent =
-    new Date().toLocaleTimeString('de-DE', {
-      hour: '2-digit',
-      minute: '2-digit'
+  document.getElementById("clock").textContent =
+    new Date().toLocaleTimeString("de-DE", {
+      hour: "2-digit",
+      minute: "2-digit"
     });
 }
-
 updateClock();
 setInterval(updateClock, 1000);
 
-const snow = document.getElementById('snow');
+document.getElementById("searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const value = document.getElementById("searchInput").value.trim();
+  if (value && window.mahio) window.mahio.navigate(value);
+});
 
-for (let i = 0; i < 45; i++) {
-  const flake = document.createElement('span');
-  flake.className = 'flake';
-  flake.textContent = '❄';
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.fontSize = (8 + Math.random() * 12) + 'px';
-  flake.style.animationDuration = (10 + Math.random() * 18) + 's';
-  flake.style.animationDelay = (-Math.random() * 20) + 's';
-  snow.appendChild(flake);
+document.querySelectorAll("[data-url]").forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    if (window.mahio) window.mahio.navigate(link.dataset.url);
+  });
+});
+
+for (let i = 0; i < 32; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snow";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+  flake.style.animationDuration = (12 + Math.random() * 18) + "s";
+  flake.style.animationDelay = (-Math.random() * 20) + "s";
+  document.body.appendChild(flake);
 }
 </script>
-
 </body>
 </html>
