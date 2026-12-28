@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAHIO</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  background:
+    linear-gradient(#0005, #0005),
+    url("https://img.haowallpaper.com/pre_cache_file/2026_01_23_file/18352890163088768.png")
+    center / cover no-repeat fixed;
+}
+
+header {
+  height: 88px;
+  padding: 14px 20px;
+  background: #1119;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff30;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button, input {
+  color: white;
+  background: #ffffff20;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffffff35;
+}
+
+#address {
+  flex: 1;
+}
+
+#clock {
+  min-width: 65px;
+  text-align: right;
+}
+
+main {
+  position: absolute;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(490px, 85%);
+}
+
+h1 {
+  font-size: 64px;
+  letter-spacing: 13px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+#search {
+  width: 82%;
+  padding: 17px;
+  backdrop-filter: blur(20px);
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: .7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <button onclick="history.back()">‹</button>
+    <button onclick="history.forward()">›</button>
+    <button onclick="location.reload()">↻</button>
+
+    <input id="address" placeholder="Adresse oder Suchbegriff">
+
+    <button onclick="go()">Los</button>
+    <span id="clock"></span>
+  </div>
+</header>
+
+<main>
+  <h1>MAHIO</h1>
+
+  <form onsubmit="search(event)">
+    <input id="search" placeholder="Wonach suchst du?">
+    <button type="submit">⌕</button>
+  </form>
+
+  <div class="links">
+    <button onclick="openSite('https://youtube.com')">YouTube</button>
+    <button onclick="openSite('https://github.com')">GitHub</button>
+    <button onclick="openSite('https://x.com')">X</button>
+    <button onclick="openSite('https://discord.com')">Discord</button>
+  </div>
+</main>
+
+<div class="snow" id="snow"></div>
+
+<script>
+function go() {
+  window.mahio.navigate(
+    document.getElementById('address').value
+  );
+}
+
+function search(event) {
+  event.preventDefault();
+
+  window.mahio.navigate(
+    'https://duckduckgo.com/?q=' +
+    encodeURIComponent(
+      document.getElementById('search').value
+    )
+  );
+}
+
+function openSite(url) {
+  window.mahio.navigate(url);
+}
+
+document.getElementById('address')
+.addEventListener('keydown', event => {
+  if (event.key === 'Enter') go();
+});
+
+function updateClock() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('de-DE', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+const snow = document.getElementById('snow');
+
+for (let i = 0; i < 45; i++) {
+  const flake = document.createElement('span');
+  flake.className = 'flake';
+  flake.textContent = '❄';
+  flake.style.left = Math.random() * 100 + '%';
+  flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+  flake.style.animationDuration = (10 + Math.random() * 18) + 's';
+  flake.style.animationDelay = (-Math.random() * 20) + 's';
+  snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
