@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAHIO TESTVERSION 2.0</title>
+<title>MAHIO</title>
 <style>
 * { box-sizing: border-box; }
 
@@ -17,75 +17,217 @@ body {
   background: #080808;
 }
 
-body::before {
+.top {
+  height: 138px;
+  background: rgba(12,12,12,.88);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  -webkit-app-region: drag;
+}
+
+button, input, .tab, .window-buttons, .nav-buttons {
+  -webkit-app-region: no-drag;
+}
+
+.titlebar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 20px;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.window-buttons {
+  display: flex;
+  height: 38px;
+}
+
+.window-buttons button {
+  width: 48px;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.window-buttons button:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.window-buttons .close:hover {
+  background: #c42b2b;
+}
+
+.tabbar {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px;
+  overflow-x: auto;
+}
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 120px;
+  max-width: 210px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.07);
+  color: rgba(255,255,255,.7);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.tab.active {
+  background: rgba(255,255,255,.17);
+  color: white;
+}
+
+.tab span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.tab .x {
+  font-size: 16px;
+  opacity: .6;
+}
+
+.tab .x:hover { opacity: 1; }
+
+.add {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.add:hover { background: rgba(255,255,255,.22); }
+
+.navbar {
+  height: 57px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 17px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.nav-buttons button {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: rgba(255,255,255,.08);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.nav-buttons button:hover { background: rgba(255,255,255,.2); }
+
+.address {
+  flex: 1;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(255,255,255,.08);
+  color: white;
+  padding: 0 15px;
+  outline: none;
+  font-size: 13px;
+}
+
+.address:focus {
+  border-color: rgba(255,255,255,.45);
+}
+
+.clock {
+  min-width: 55px;
+  text-align: right;
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+}
+
+.home {
+  height: calc(100vh - 138px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 9%;
+  background: #080808;
+  overflow: hidden;
+}
+
+.home::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   background-image: url("https://img.haowallpaper.com/pre_cache_file/2026_12_02_file/20126156021322816.png");
   background-size: cover;
   background-position: center;
   transform: scaleX(-1) scale(1.02);
 }
 
-body::after {
+.home::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background: linear-gradient(90deg,
-    rgba(0,0,0,.05) 0%,
-    rgba(0,0,0,.15) 40%,
+    rgba(0,0,0,.05),
+    rgba(0,0,0,.12) 40%,
     rgba(0,0,0,.75) 65%,
-    rgba(0,0,0,.88) 100%);
-}
-
-.topbar {
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 35px;
-  background: rgba(15,15,15,.48);
-  border-bottom: 1px solid rgba(255,255,255,.12);
-  backdrop-filter: blur(18px);
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 5px;
-}
-
-.clock {
-  font-size: 17px;
-  color: rgba(255,255,255,.85);
-  letter-spacing: 2px;
-}
-
-.main {
-  height: calc(100vh - 70px);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 50px 9%;
+    rgba(0,0,0,.88));
 }
 
 .panel {
+  position: relative;
+  z-index: 1;
   width: min(460px, 90%);
   padding: 38px;
   border: 1px solid rgba(255,255,255,.18);
   border-radius: 22px;
-  background: rgba(15,15,15,.42);
+  background: rgba(15,15,15,.45);
   backdrop-filter: blur(17px);
-  box-shadow: 0 20px 70px rgba(0,0,0,.25);
+  box-shadow: 0 20px 70px rgba(0,0,0,.3);
 }
 
 h1 {
   margin: 0 0 8px;
   font-size: 42px;
   letter-spacing: 8px;
-  font-weight: 700;
 }
 
 .subtitle {
@@ -97,12 +239,11 @@ h1 {
 
 .search {
   display: flex;
-  align-items: center;
-  height: 58px;
-  padding: 5px 7px 5px 18px;
-  border-radius: 14px;
+  height: 55px;
+  padding: 5px;
+  border-radius: 13px;
   background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.22);
+  border: 1px solid rgba(255,255,255,.2);
 }
 
 .search input {
@@ -112,54 +253,47 @@ h1 {
   outline: 0;
   color: white;
   background: transparent;
-  font-size: 15px;
+  padding-left: 12px;
 }
 
-.search input::placeholder {
-  color: rgba(255,255,255,.6);
-}
+.search input::placeholder { color: rgba(255,255,255,.6); }
 
 .search button {
-  width: 43px;
-  height: 43px;
+  width: 42px;
   border: 0;
-  border-radius: 11px;
+  border-radius: 9px;
   color: #111;
   background: white;
-  font-size: 20px;
   cursor: pointer;
+  font-size: 19px;
 }
 
 .links {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 20px;
+  gap: 9px;
+  margin-top: 18px;
 }
 
 .links a {
-  padding: 13px 5px;
+  padding: 12px 4px;
   text-align: center;
-  color: rgba(255,255,255,.88);
+  color: white;
   text-decoration: none;
   font-size: 12px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: rgba(255,255,255,.08);
   border: 1px solid rgba(255,255,255,.12);
-  transition: .2s;
 }
 
-.links a:hover {
-  background: rgba(255,255,255,.2);
-  transform: translateY(-2px);
-}
+.links a:hover { background: rgba(255,255,255,.2); }
 
 .hint {
-  margin-top: 24px;
+  margin-top: 22px;
   color: rgba(255,255,255,.45);
-  font-size: 11px;
+  font-size: 10px;
   text-align: center;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .snow {
@@ -175,76 +309,140 @@ h1 {
 @keyframes fall {
   to { transform: translateY(110vh) translateX(25px); }
 }
-
-@media(max-width: 700px) {
-  .main { justify-content: center; padding: 20px; }
-  .panel { padding: 25px; }
-  h1 { font-size: 34px; }
-}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="logo">MAHIO</div>
-  <div class="clock" id="clock">00:00</div>
-</header>
+<div class="top">
+  <div class="titlebar">
+    <div class="brand">MAHIO</div>
+    <div class="window-buttons">
+      <button onclick="window.mahio.windowControl('minimize')" title="Minimieren">−</button>
+      <button onclick="window.mahio.windowControl('maximize')" title="Maximieren">□</button>
+      <button class="close" onclick="window.mahio.windowControl('close')" title="Schließen">×</button>
+    </div>
+  </div>
 
-<main class="main">
+  <div class="tabbar">
+    <div class="tabs" id="tabs"></div>
+    <button class="add" onclick="newTab()" title="Neuer Tab">+</button>
+  </div>
+
+  <div class="navbar">
+    <div class="nav-buttons">
+      <button onclick="action('back')" title="Zurück">‹</button>
+      <button onclick="action('forward')" title="Vorwärts">›</button>
+      <button onclick="action('reload')" title="Neu laden">↻</button>
+      <button onclick="showHome()" title="Startseite">⌂</button>
+    </div>
+    <input class="address" id="address"
+      placeholder="Suchen oder Adresse eingeben..."
+      onkeydown="if(event.key==='Enter') navigate()">
+    <div class="clock" id="clock">00:00</div>
+  </div>
+</div>
+
+<main class="home" id="home">
   <section class="panel">
     <h1>MAHIO</h1>
     <div class="subtitle">YOUR WORLD. YOUR BROWSER.</div>
-
-    <form class="search" id="searchForm">
-      <input id="searchInput" type="text"
-        placeholder="Suchen oder Adresse eingeben..."
-        autocomplete="off">
+    <form class="search" onsubmit="event.preventDefault(); searchHome()">
+      <input id="searchInput" placeholder="Was möchtest du suchen?" autocomplete="off">
       <button type="submit">⌕</button>
     </form>
-
     <nav class="links">
-      <a href="#" data-url="https://youtube.com">YouTube</a>
-      <a href="#" data-url="https://github.com">GitHub</a>
-      <a href="#" data-url="https://x.com">X</a>
-      <a href="#" data-url="https://discord.com">Discord</a>
+      <a href="#" onclick="go('https://youtube.com');return false">YouTube</a>
+      <a href="#" onclick="go('https://github.com');return false">GitHub</a>
+      <a href="#" onclick="go('https://x.com');return false">X</a>
+      <a href="#" onclick="go('https://discord.com');return false">Discord</a>
     </nav>
-
     <div class="hint">MAHIO GLASS · MADE FOR YOU</div>
   </section>
 </main>
 
 <script>
+const $ = id => document.getElementById(id);
+
+function newTab() {
+  window.mahio.newTab('https://duckduckgo.com/');
+  $('home').style.display = 'none';
+}
+
+function go(url) {
+  window.mahio.navigate(url);
+  $('home').style.display = 'none';
+}
+
+function navigate() {
+  const value = $('address').value.trim();
+  if (value) {
+    window.mahio.navigate(value);
+    $('home').style.display = 'none';
+  }
+}
+
+function searchHome() {
+  const value = $('searchInput').value.trim();
+  if (value) {
+    $('address').value = value;
+    navigate();
+  }
+}
+
+function action(name) {
+  window.mahio.browserAction(name);
+}
+
+function showHome() {
+  $('home').style.display = 'flex';
+}
+
+function updateTabs(data) {
+  $('tabs').innerHTML = '';
+
+  data.tabs.forEach(tab => {
+    const element = document.createElement('div');
+    element.className = 'tab' + (tab.active ? ' active' : '');
+
+    const title = document.createElement('span');
+    title.textContent = tab.title;
+    title.onclick = () => window.mahio.switchTab(tab.id);
+
+    const close = document.createElement('span');
+    close.className = 'x';
+    close.textContent = '×';
+    close.onclick = event => {
+      event.stopPropagation();
+      window.mahio.closeTab(tab.id);
+    };
+
+    element.append(title, close);
+    element.onclick = () => window.mahio.switchTab(tab.id);
+    $('tabs').appendChild(element);
+  });
+
+  if (data.tabs.length) $('home').style.display = 'none';
+}
+
+window.mahio.onTabsUpdated(updateTabs);
+
 function updateClock() {
-  document.getElementById("clock").textContent =
-    new Date().toLocaleTimeString("de-DE", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
+  $('clock').textContent = new Date().toLocaleTimeString('de-DE', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
 }
 updateClock();
 setInterval(updateClock, 1000);
 
-document.getElementById("searchForm").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const value = document.getElementById("searchInput").value.trim();
-  if (value && window.mahio) window.mahio.navigate(value);
-});
-
-document.querySelectorAll("[data-url]").forEach(link => {
-  link.addEventListener("click", event => {
-    event.preventDefault();
-    if (window.mahio) window.mahio.navigate(link.dataset.url);
-  });
-});
-
 for (let i = 0; i < 32; i++) {
-  const flake = document.createElement("div");
-  flake.className = "snow";
-  flake.textContent = "❄";
-  flake.style.left = Math.random() * 100 + "vw";
-  flake.style.fontSize = (8 + Math.random() * 12) + "px";
-  flake.style.animationDuration = (12 + Math.random() * 18) + "s";
-  flake.style.animationDelay = (-Math.random() * 20) + "s";
+  const flake = document.createElement('div');
+  flake.className = 'snow';
+  flake.textContent = '❄';
+  flake.style.left = Math.random() * 100 + 'vw';
+  flake.style.fontSize = (8 + Math.random() * 12) + 'px';
+  flake.style.animationDuration = (12 + Math.random() * 18) + 's';
+  flake.style.animationDelay = (-Math.random() * 20) + 's';
   document.body.appendChild(flake);
 }
 </script>
